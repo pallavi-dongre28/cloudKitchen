@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
+    crossorigin="anonymous">
+</head>
+<body>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <!-- Navbar  -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-danger shadow">
+  <div class="container-fluid">
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold" href="#">
+      🍽️ Cloud Kitchen
+    </a>
+
+    <!-- Toggle Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#cloudKitchenNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar Links -->
+    <div class="collapse navbar-collapse" id="cloudKitchenNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="{{url_for('home')}}">Dashboard</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link  " href="{{url_for('viewOrder')}}">Orders</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active" href="{{url_for('menu')}}">Menu</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/customer">Customer</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/delivery">Delivery</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/reports">Reports</a>
+        </li>
+      </ul>
+
+      <!-- User Dropdown -->
+      <ul class="navbar-nav">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            Login
+          </a> 
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  
+
+
+
+<div class="container d-flex justify-content-center align-items-center my-5">
+    <div class="col-lg-6 col-md-8">
+
+        <div class="card shadow">
+            <div class="card-header text-center bg-secondary text-white">
+                <h4 class="mb-0">Details</h4>
+            </div>
+
+            <div class="card-body">
+                <form action="./saveOrder" method="post">
+
+                    <div class="mb-3">
+                        <label for="" class="form-label">Order ID</label>
+                        <input type="number" id="orderId" name="orderId" class="form-control" placeholder="Enter Order ID" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="" class="form-label">Customer Name</label>
+                        <input type="text" id="orderName" name="orderName" class="form-control" placeholder="Enter Customer Name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="" class="form-label">Phone No</label>
+                        <input type="number" id="orderPho" name="orderPho" class="form-control" placeholder="Enter Phone" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="" class="form-label">Address</label>
+                        <input type="textarea" id="orderAddr" name="orderAddr" class="form-control" placeholder="Enter Address" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="vendAddr" class="form-label">Food Item</label>
+                        <textarea id="orderFood" name="orderFood" class="form-control" rows="3" placeholder="Enter Food Item" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="vendAddr" class="form-label">Quantity</label>
+                        <textarea id="orderQuan" name="orderQuan" class="form-control" rows="3" placeholder="Enter Quantity" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="vendAddr" class="form-label">Special Instructions</label>
+                        <textarea id="orderInst" name="orderInst" class="form-control" rows="3" placeholder="Enter Special Instructions" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label d-block">Payment Type</label>
+
+                        <div class="form-check form-check-inline">
+                            <input type="radio" id="cash" name="orderPay" value="cash" class="form-check-input" required>
+                            <label for="cash" class="form-check-label">Cash</label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input type="radio" id="UPI" name="orderPay" value="UPI" class="form-check-input" required>
+                            <label for="upi" class="form-check-label">UPI</label>
+                        </div>
+                        
+                    </div>
+
+                    <div class="d-flex gap-3">
+                      <button type="submit" class="btn border-0 btn-primary">Save</button>
+
+                     <a href="{{url_for('menu')}}" class=" text-decoration-none btn btn-danger">Cancel</a> 
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+</body>
+</html>

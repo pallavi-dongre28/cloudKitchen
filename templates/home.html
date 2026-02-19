@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
+    crossorigin="anonymous">
+</head>
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <!-- Navbar  -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-danger shadow">
+  <div class="container-fluid">
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold" href="#">
+      🍽️ Cloud Kitchen
+    </a>
+
+    <!-- Toggle Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#cloudKitchenNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar Links -->
+    <div class="collapse navbar-collapse" id="cloudKitchenNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" href="{{url_for('home')}}">Dashboard</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{{url_for('viewOrder')}}">Orders</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{{url_for('menu')}}">Menu</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{{url_for('customer')}}">Customer</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{{url_for('delivery')}}">Delivery</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{{url_for('report')}}">Reports</a>
+        </li>
+      </ul>
+
+      <!-- User Dropdown -->
+      <ul class="navbar-nav">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            Login
+          </a> 
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+ <!-- Image  -->
+
+<div class="container-fluid p-0">
+    <img src="{{ url_for('static', filename='cloud-kitchen.png') }}" 
+         class="img-fluid w-100"
+         alt="Doctor Image"
+         style="height: 600px; object-fit: cover;">
+</div>
+
+<!-- Information  -->
+
+<div class="container my-5">
+
+  <!-- Header Section -->
+  <div class="text-center mb-5">
+    <h1 class="fw-bold">Cloud Kitchen Management System</h1>
+    <p class="text-muted mt-3">
+      A smart and efficient platform to manage online food orders, kitchen operations,
+      and deliveries — all from one place.
+    </p>
+  </div>
+
+  <!-- Features Section -->
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm text-center">
+        <div class="card-body">
+          <h5 class="card-title fw-bold">📦 Order Management</h5>
+          <p class="card-text">
+            Track, manage, and process customer orders in real time.
+            Reduce errors and improve order accuracy.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm text-center">
+        <div class="card-body">
+          <h5 class="card-title fw-bold">🍔 Menu Management</h5>
+          <p class="card-text">
+            Add, update, or remove food items easily.
+            Manage prices, availability, and categories efficiently.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm text-center">
+        <div class="card-body">
+          <h5 class="card-title fw-bold">👨‍🍳 Kitchen Operations</h5>
+          <p class="card-text">
+            Monitor food preparation status and streamline communication
+            between chefs and order handlers.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Second Row -->
+  <div class="row g-4 mt-3">
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm text-center">
+        <div class="card-body">
+          <h5 class="card-title fw-bold">🚚 Delivery Tracking</h5>
+          <p class="card-text">
+            Track deliveries in real time and ensure fast,
+            reliable food delivery to customers.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm text-center">
+        <div class="card-body">
+          <h5 class="card-title fw-bold">📊 Reports & Analytics</h5>
+          <p class="card-text">
+            Generate sales, order, and performance reports
+            to make data-driven decisions.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm text-center">
+        <div class="card-body">
+          <h5 class="card-title fw-bold">🔐 Secure Access</h5>
+          <p class="card-text">
+            Role-based login for Admin, Kitchen Staff,
+            and Delivery Partners to ensure security.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Call to Action -->
+  <div class="text-center mt-5">
+    <h4 class="fw-bold">Why Choose Our Cloud Kitchen System?</h4>
+    <p class="text-muted mt-2">
+      Improve efficiency, reduce manual work, and deliver better customer experiences
+      with a fully digital kitchen management solution.
+    </p>
+    <a href="/dashboard" class="btn btn-dark mt-3 px-4">
+      Get Started
+    </a>
+  </div>
+
+</div>
+ 
+
+<!-- Footer -->
+
+<footer class="text-light mt-5" style="background: linear-gradient(90deg, #1f4037, #99f2c8);">
+  <div class="container py-5">
+    <div class="row">
+
+      <div class="col-md-4 mb-3">
+        <h5 class="fw-bold">Cloud Kitchen</h5>
+        <p class="small">
+          Smart kitchen management for online food businesses.
+          Faster orders, better control, happy customers.
+        </p>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <h5 class="fw-bold">Services</h5>
+        <ul class="list-unstyled">
+          <li>Order Processing</li>
+          <li>Menu Control</li>
+          <li>Kitchen Monitoring</li>
+          <li>Delivery Tracking</li>
+        </ul>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <h5 class="fw-bold">Contact</h5>
+        <p class="small mb-1">📞 +91 98765 43210</p>
+        <p class="small mb-1">✉️ cloudkitchen@gmail.com</p>
+        <p class="small">📍 India</p>
+      </div>
+
+    </div>
+
+    <hr class="border-light">
+
+    <div class="text-center small">
+      © 2026 Cloud Kitchen Management System
+    </div>
+  </div>
+</footer>
+
+
+</body>
+</html>
